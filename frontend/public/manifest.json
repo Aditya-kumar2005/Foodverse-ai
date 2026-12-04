@@ -1,0 +1,10 @@
+{
+  "name": "FoodVerse AI",
+  "short_name": "FoodVerse",
+  "description": "Clean multimodal food nutrition, freshness, hygiene, and hands-free recipe assistant.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#F9FAFB",
+  "theme_color": "#FF5A1F",
+  "icons": []
+}

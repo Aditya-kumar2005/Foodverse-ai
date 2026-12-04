@@ -1,0 +1,24 @@
+backend/app/__pycache__/
+backend/app/*.py[cod]
+backend/app/*$py.class
+
+*.egg-info/
+dist/
+build/
+backend/.env
+frontend/.env.local
+*.env.local
+*.env
+frontend/.next/
+frontend/node_modules/
+
+# pnpm local debug logs & store
+frontend/pnpm-debug.log*
+frontend/.pnpm-store/
+
+out/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+docs
