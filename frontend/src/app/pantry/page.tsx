@@ -138,7 +138,7 @@ export default function PantryPage() {
         <div className="space-y-4 lg:col-span-5">
           <form onSubmit={handleAddItem} className="space-y-3 rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
             <h2 className="text-base font-bold text-[#111827]">Add Kitchen Ingredient</h2>
-            <div className="flex gap-2">
+            <div className="grid grid-cols-[minmax(0,1fr)_6rem] gap-2">
               <input
                 type="text"
                 value={itemName}
@@ -146,7 +146,7 @@ export default function PantryPage() {
                 placeholder="e.g., Spinach, Paneer, Tomatoes"
                 aria-label="Ingredient name"
                 required
-                className="min-h-[44px] flex-1 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3.5 py-2 text-sm text-[#111827] outline-none focus:border-[#FF5A1F] focus:bg-white"
+                className="min-h-[44px] min-w-0 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3.5 py-2 text-sm text-[#111827] outline-none focus:border-[#FF5A1F] focus:bg-white"
               />
               <input
                 type="text"
@@ -154,7 +154,7 @@ export default function PantryPage() {
                 onChange={(e) => setQty(e.target.value)}
                 placeholder="Qty"
                 aria-label="Quantity"
-                className="min-h-[44px] w-24 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-2 text-sm text-[#111827] outline-none focus:border-[#FF5A1F] focus:bg-white"
+                className="min-h-[44px] w-full min-w-0 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-2 text-sm text-[#111827] outline-none focus:border-[#FF5A1F] focus:bg-white"
               />
             </div>
             <div className="space-y-2">

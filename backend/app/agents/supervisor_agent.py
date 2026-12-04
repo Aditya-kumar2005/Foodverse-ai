@@ -4,6 +4,7 @@ from app.agents.memory_agent import MemoryAgent
 from app.agents.nutrition_agent import NutritionAgent
 from app.agents.vision_agent import VisionAgent
 from app.schemas.recipe import RecipeGenerateRequest, RecipePlan
+from app.middleware.ai_session_settings import get_ai_session_settings
 from app.services.media_processor import compute_image_hash, preprocess_image
 
 
@@ -24,11 +25,13 @@ class SupervisorAgent:
     ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
         processed_bytes, media_meta = preprocess_image(raw_bytes)
         image_hash = compute_image_hash(processed_bytes)
+        use_session_settings = get_ai_session_settings() is not None
 
-        cached = self.memory.get_cached_result(image_hash)
-        if cached:
-            cached["cached"] = True
-            return cached, media_meta
+        if not use_session_settings:
+            cached = self.memory.get_cached_result(image_hash)
+            if cached:
+                cached["cached"] = True
+                return cached, media_meta
 
         if scan_mode == "freshness":
             result_model = self.vision.analyze_freshness(processed_bytes)
@@ -41,7 +44,8 @@ class SupervisorAgent:
 
         result_dict = result_model.model_dump()
         result_dict["cached"] = False
-        self.memory.cache_result(image_hash, scan_mode, result_dict)
+        if not use_session_settings:
+            self.memory.cache_result(image_hash, scan_mode, result_dict)
 
         if persist_log:
             log_id = self.memory.record_meal(user_id, scan_mode, result_dict)

@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     fallback_model: str = "gemini-2.5-flash-lite"
 
     gemini_api_key: str = ""
+    ai_settings_admin_token: str = ""
+    ai_settings_encryption_key: str = ""
     supabase_url: str = ""
     supabase_key: str = ""
     jwt_secret: str = "change-this-dev-secret-in-production-32bytes"

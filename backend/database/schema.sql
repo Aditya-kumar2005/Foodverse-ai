@@ -71,6 +71,12 @@ CREATE TABLE IF NOT EXISTS scan_cache (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS ai_provider_settings (
+    id TEXT PRIMARY KEY CHECK (id = 'singleton'),
+    encrypted_config TEXT NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 CREATE INDEX IF NOT EXISTS idx_meal_logs_user_date ON meal_logs(user_id, logged_at DESC);
 CREATE INDEX IF NOT EXISTS idx_pantry_user_expiry ON pantry_items(user_id, is_consumed, expires_on ASC);
 CREATE INDEX IF NOT EXISTS idx_recipes_user_created ON saved_recipes(user_id, created_at DESC);
@@ -81,6 +87,7 @@ ALTER TABLE meal_logs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE pantry_items ENABLE ROW LEVEL SECURITY;
 ALTER TABLE saved_recipes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE consent_records ENABLE ROW LEVEL SECURITY;
+ALTER TABLE ai_provider_settings ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS profiles_owner_policy ON profiles;
 CREATE POLICY profiles_owner_policy ON profiles
@@ -101,3 +108,14 @@ CREATE POLICY saved_recipes_owner_policy ON saved_recipes
 DROP POLICY IF EXISTS consent_records_owner_policy ON consent_records;
 CREATE POLICY consent_records_owner_policy ON consent_records
     FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+
+GRANT USAGE ON SCHEMA public TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
+    public.profiles,
+    public.consent_records,
+    public.meal_logs,
+    public.pantry_items,
+    public.saved_recipes,
+    public.scan_cache,
+    public.ai_provider_settings
+TO service_role;

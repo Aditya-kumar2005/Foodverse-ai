@@ -21,4 +21,12 @@ out/
 Thumbs.db
 .vscode/
 .idea/
-docs
+docs/
+!docs/
+docs/*
+!docs/guide.md
+!docs/FoodVerse AI Project Documentation.md
+!docs/FoodVerse AI Project Documentation.pdf
+!docs/assets/
+docs/assets/*
+!docs/assets/foodverse-live-homepage.png
