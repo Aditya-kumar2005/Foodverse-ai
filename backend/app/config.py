@@ -18,7 +18,11 @@ class Settings(BaseSettings):
     require_dpdp_consent: bool = True
     default_user_id: str = "00000000-0000-0000-0000-000000000001"
 
-    allowed_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
+    allowed_origins: str = (
+        "http://localhost:3000,"
+        "http://127.0.0.1:3000,"
+        "https://foodverse-ai-healthbenefit.vercel.app"
+    )
     max_upload_mb: int = 5
     daily_scan_limit: int = 20
     rate_limit_per_minute: int = 10
