@@ -1,6 +1,6 @@
-backend/app/__pycache__/
-backend/app/*.py[cod]
-backend/app/*$py.class
+*__pycache__/
+*.py[cod]
+*$py.class
 
 *.egg-info/
 dist/
