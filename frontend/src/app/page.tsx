@@ -1,4 +1,25 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "AI Food Scanner, Nutrition & Pantry Chef",
+  description:
+    "Scan meals, ingredients, and food labels to explore nutrition, allergens, freshness, and recipes with FoodVerse AI.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    url: "/",
+    title: "AI Food Scanner, Nutrition & Pantry Chef | FoodVerse AI",
+    description:
+      "Scan meals, ingredients, and food labels to explore nutrition, allergens, freshness, and recipes with FoodVerse AI.",
+  },
+  twitter: {
+    title: "AI Food Scanner, Nutrition & Pantry Chef | FoodVerse AI",
+    description:
+      "Scan meals, ingredients, and food labels to explore nutrition, allergens, freshness, and recipes with FoodVerse AI.",
+  },
+};
 
 export default function HomePage() {
   return (
